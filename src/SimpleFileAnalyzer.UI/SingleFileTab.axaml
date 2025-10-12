@@ -2,7 +2,10 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="SimpleFileAnalyzer.UI.SingleFileTab">
-    <StackPanel>
-        <TextBlock Text="TODO: Single File Analysis UI" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <StackPanel Orientation="Vertical">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button Content="Select File" Margin="0,0,10,0" Click="SelectFileButton_Click"/>
+            <TextBox Name="FileSelectionTextBox"  Width="300" IsReadOnly="True" Watermark="No file selected"/>
+        </StackPanel>
     </StackPanel>
 </UserControl>
