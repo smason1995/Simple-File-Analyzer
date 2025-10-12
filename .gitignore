@@ -1,1 +1,22 @@
 *.code-workspace
+
+# Build directories
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# User-specific files  
+*.user
+*.suo
+
+# Build results
+Debug/
+Release/
+x64/
+x86/
+
+# NuGet
+packages/
+*.nupkg

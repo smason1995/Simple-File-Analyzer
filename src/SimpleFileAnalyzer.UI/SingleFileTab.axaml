@@ -1,0 +1,8 @@
+<!-- Single File Tab -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SimpleFileAnalyzer.UI.SingleFileTab">
+    <StackPanel>
+        <TextBlock Text="TODO: Single File Analysis UI" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </StackPanel>
+</UserControl>
