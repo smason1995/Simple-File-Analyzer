@@ -25,7 +25,7 @@ public class SimpleAnalysis
 
         string encoding = characterSet.Charset;
         string confidence = (characterSet.Confidence * 100).ToString("F2") + "%";
-        return new string[] { encoding, confidence };
+        return [encoding, confidence];
     }
 
     public static string[] GetFileHead(string filePath, int numOflines)

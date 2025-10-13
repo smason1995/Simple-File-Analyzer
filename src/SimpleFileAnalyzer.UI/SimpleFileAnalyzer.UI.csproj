@@ -19,5 +19,6 @@
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Semi.Avalonia" Version="11.3.7" />
+    <ProjectReference Include="..\SimpleFileAnalyzer.Core\SimpleFileAnalyzer.Core.csproj" />
   </ItemGroup>
 </Project>

@@ -3,9 +3,145 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="SimpleFileAnalyzer.UI.SingleFileTab">
     <StackPanel Orientation="Vertical">
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-            <Button Content="Select File" Margin="0,0,10,0" Click="SelectFileButton_Click"/>
-            <TextBox Name="FileSelectionTextBox"  Width="300" IsReadOnly="True" Watermark="No file selected"/>
+        <!-- File Selection -->
+        <StackPanel Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Margin="10">
+            <Button Content="Select File" 
+                    Margin="0,0,10,0" 
+                    Click="SelectFileButton_Click"/>
+            <TextBox Name="FileSelectionTextBox"  
+                     Width="300" 
+                     IsReadOnly="True" 
+                     Watermark="No file selected"/>
+            <Button Content="Export Log"
+                    Margin="10,0,0,0"
+                    Click="ExportLogButton_Click"/>
+        </StackPanel>
+        <Border Height="1" 
+                Background="Gray" 
+                HorizontalAlignment="Stretch"
+                Margin="10,5,10,5"/>
+        <!-- File Analysis Grid -->
+        <StackPanel Orientation="Vertical" 
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Top"
+                    Margin="10">
+            <!-- File MD5 CheckSum -->
+            <TextBox Name="MD5sumTextBox"
+                     HorizontalAlignment="Left"
+                     Margin="0,0,0,5"
+                     Width="280" 
+                     IsReadOnly="True" 
+                     Watermark="No MD5 checksum calculated"
+                     FontFamily="Monospace"
+                     FontSize="14"/>
+            <TextBox Name="MD5sumUserInput" 
+                     HorizontalAlignment="Left"
+                     Margin="0,0,0,5"
+                     Width="280"
+                     IsReadOnly="False" 
+                     Watermark="Enter MD5 checksum to compare"
+                     FontFamily="Monospace"
+                     FontSize="14"/>
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,0,0,5"
+                        HorizontalAlignment="Left">
+                <Button Content="Compare MD5"
+                        Click="CompareMD5sumButton_Click"/>
+                <TextBlock Name="MD5sumComparisonResultTextBlock"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+            <!-- File SHA256 CheckSum -->
+            <TextBox Name="SHA256sumTextBox" 
+                     HorizontalAlignment="Left"
+                     Margin="0,0,0,5"
+                     Width="520" 
+                     IsReadOnly="True" 
+                     Watermark="No SHA256 checksum calculated"
+                     FontFamily="Monospace"
+                     FontSize="14"/>
+            <TextBox Name="SHA256sumUserInput" 
+                     HorizontalAlignment="Left"
+                     Margin="0,0,0,5"
+                     Width="520"
+                     IsReadOnly="False" 
+                     Watermark="Enter SHA256 checksum to compare"
+                     FontFamily="Monospace"
+                     FontSize="14"/>
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,0,0,5"
+                        HorizontalAlignment="Left">
+                <Button Content="Compare SHA256"
+                        Click="CompareSHA256sumButton_Click"/>
+                <TextBlock Name="SHA256sumComparisonResultTextBlock"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+            <!-- File SHA512 CheckSum -->
+            <TextBox Name="SHA512sumTextBox" 
+                     HorizontalAlignment="Left"
+                     Margin="0,0,0,5"
+                     Width="1000" 
+                     IsReadOnly="True" 
+                     Watermark="No SHA512 checksum calculated"
+                     FontFamily="Monospace"
+                     FontSize="14"/>
+            <TextBox Name="SHA512sumUserInput" 
+                     HorizontalAlignment="Left"
+                     Margin="0,0,0,5"
+                     Width="1000"
+                     IsReadOnly="False" 
+                     Watermark="Enter SHA512 checksum to compare"
+                     FontFamily="Monospace"
+                     FontSize="14"/>
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,0,0,5"
+                        HorizontalAlignment="Left">
+                <Button Content="Compare SHA512"
+                        Click="CompareSHA512sumButton_Click"/>
+                <TextBlock Name="SHA512sumComparisonResultTextBlock"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+            <!-- Misc File Stats  -->
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,0,0,5"
+                        HorizontalAlignment="Left">
+                <TextBlock Text="File Size: " FontWeight="Bold"/>
+                <TextBlock Name="FileSizeTextBlock" Text="N/A" Margin="5,0"/>
+                <TextBlock Text=" | Line Count: " FontWeight="Bold" Margin="10,0,0,0"/>
+                <TextBlock Name="LineCountTextBlock" Text="N/A" Margin="5,0"/>
+                <TextBlock Text=" | Encoding: " FontWeight="Bold" Margin="10,0,0,0"/>
+                <TextBlock Name="EncodingTextBlock" Text="N/A" Margin="5,0"/>
+                <TextBlock Text=" | Confidence: " FontWeight="Bold" Margin="10,0,0,0"/>
+                <TextBlock Name="ConfidenceTextBlock" Text="N/A" Margin="5,0"/>
+            </StackPanel>
+            <!-- File Head -->
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,10,0,5"
+                        HorizontalAlignment="Left">
+                <TextBox Name="FileHeadTextBox"
+                         Watermark="File Head" 
+                         FontFamily="Monospace"
+                         FontSize="14"
+                         Margin="0,10,0,5"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         Width="680"
+                         IsReadOnly="True"
+                         VerticalAlignment="Stretch"
+                         HorizontalAlignment="Left"/>
+                <TextBox Name="FileTailTextBox"
+                         Watermark="File Tail"
+                         FontFamily="Monospace"
+                         FontSize="14"
+                         Margin="5,10,0,5"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         Width="680"
+                         IsReadOnly="True"
+                         VerticalAlignment="Stretch"
+                         HorizontalAlignment="Left"/>
+            </StackPanel>
         </StackPanel>
     </StackPanel>
 </UserControl>
